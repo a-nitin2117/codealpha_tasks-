@@ -1,0 +1,387 @@
+/* ===== DESIGN TOKENS ===== */
+:root {
+    --bg-body: #08080f;
+    --bg-calc: rgba(16, 16, 30, 0.75);
+    --bg-display: rgba(0, 0, 0, 0.35);
+    --bg-btn: rgba(255, 255, 255, 0.06);
+    --bg-btn-hover: rgba(255, 255, 255, 0.12);
+    --bg-func: rgba(249, 115, 22, 0.12);
+    --bg-func-hover: rgba(249, 115, 22, 0.25);
+    --bg-operator: rgba(239, 68, 68, 0.12);
+    --bg-operator-hover: rgba(239, 68, 68, 0.25);
+    --border-glass: rgba(255, 255, 255, 0.08);
+    --text-primary: #f0f0f5;
+    --text-secondary: #8888a0;
+    --text-muted: #55556a;
+    --accent-1: #f97316;
+    --accent-2: #ef4444;
+    --accent-gradient: linear-gradient(135deg, #f97316, #ef4444);
+    --accent-glow: rgba(249, 115, 22, 0.25);
+    --equals-gradient: linear-gradient(135deg, #f97316, #ef4444);
+    --shadow-calc: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 60px rgba(249, 115, 22, 0.08);
+    --radius-btn: 16px;
+    --radius-calc: 28px;
+    --transition-fast: 0.15s ease;
+    --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: var(--font-ui);
+    background: var(--bg-body);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* ===== BACKGROUND ORBS ===== */
+.app-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    padding: 20px;
+}
+
+.bg-orbs {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+}
+
+.orb-1 {
+    width: 400px;
+    height: 400px;
+    background: var(--accent-1);
+    top: -10%;
+    left: -10%;
+    animation: orbFloat1 15s ease-in-out infinite;
+}
+
+.orb-2 {
+    width: 350px;
+    height: 350px;
+    background: var(--accent-2);
+    bottom: -15%;
+    right: -10%;
+    animation: orbFloat2 18s ease-in-out infinite;
+}
+
+.orb-3 {
+    width: 250px;
+    height: 250px;
+    background: #f59e0b;
+    top: 50%;
+    left: 60%;
+    animation: orbFloat3 12s ease-in-out infinite;
+}
+
+@keyframes orbFloat1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(80px, 60px) scale(1.1); }
+    66% { transform: translate(-30px, 100px) scale(0.9); }
+}
+
+@keyframes orbFloat2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(-60px, -80px) scale(1.15); }
+    66% { transform: translate(50px, -40px) scale(0.85); }
+}
+
+@keyframes orbFloat3 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-100px, -60px) scale(1.2); }
+}
+
+/* ===== HEADER ===== */
+.app-header {
+    text-align: center;
+    margin-bottom: 24px;
+    z-index: 1;
+}
+
+.app-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.title-accent {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.app-subtitle {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-top: 4px;
+}
+
+/* ===== CALCULATOR ===== */
+.calculator {
+    width: 360px;
+    background: var(--bg-calc);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-calc);
+    padding: 24px;
+    box-shadow: var(--shadow-calc);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    z-index: 1;
+    animation: calcEnter 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes calcEnter {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ===== DISPLAY ===== */
+.display {
+    background: var(--bg-display);
+    border: 1px solid var(--border-glass);
+    border-radius: 18px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    text-align: right;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+}
+
+.display-expression {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    min-height: 22px;
+    margin-bottom: 6px;
+    word-break: break-all;
+    transition: var(--transition-fast);
+}
+
+.display-value {
+    font-family: var(--font-mono);
+    font-size: 2.6rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.1;
+    word-break: break-all;
+    transition: var(--transition-smooth);
+}
+
+.display-value.shrink {
+    font-size: 1.8rem;
+}
+
+.display-value.error {
+    color: #ff6b6b;
+    font-size: 1.4rem;
+}
+
+/* ===== BUTTON GRID ===== */
+.btn-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.calc-btn {
+    height: 62px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-btn);
+    font-family: var(--font-ui);
+    font-size: 1.25rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    position: relative;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+/* Ripple effect */
+.calc-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255,255,255,0.3), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.calc-btn:active::after {
+    opacity: 1;
+    transition: opacity 0s;
+}
+
+/* Number buttons */
+.calc-btn.number {
+    background: var(--bg-btn);
+    color: var(--text-primary);
+    border-color: var(--border-glass);
+}
+
+.calc-btn.number:hover {
+    background: var(--bg-btn-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.calc-btn.number:active {
+    transform: translateY(0);
+}
+
+/* Function buttons */
+.calc-btn.func {
+    background: var(--bg-func);
+    color: var(--accent-1);
+    border-color: rgba(249, 115, 22, 0.15);
+    font-weight: 600;
+}
+
+.calc-btn.func:hover {
+    background: var(--bg-func-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(249, 115, 22, 0.15);
+}
+
+/* Operator buttons */
+.calc-btn.operator {
+    background: var(--bg-operator);
+    color: var(--accent-2);
+    border-color: rgba(239, 68, 68, 0.15);
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.calc-btn.operator:hover {
+    background: var(--bg-operator-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.15);
+}
+
+.calc-btn.operator.active {
+    background: rgba(239, 68, 68, 0.3);
+    box-shadow: 0 0 25px rgba(239, 68, 68, 0.2);
+    border-color: rgba(239, 68, 68, 0.4);
+}
+
+/* Equals button */
+.calc-btn.equals {
+    background: var(--equals-gradient);
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    box-shadow: 0 4px 20px var(--accent-glow);
+}
+
+.calc-btn.equals:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px var(--accent-glow);
+    filter: brightness(1.15);
+}
+
+/* Zero — span 2 columns */
+.calc-btn.span-2 {
+    grid-column: span 2;
+}
+
+/* ===== KEYBOARD HINT ===== */
+.keyboard-hint {
+    text-align: center;
+    margin-top: 16px;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+}
+
+/* ===== FOOTER ===== */
+.app-footer {
+    text-align: center;
+    margin-top: 24px;
+    z-index: 1;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+}
+
+.app-footer strong {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 420px) {
+    .calculator {
+        width: 100%;
+        max-width: 360px;
+        padding: 18px;
+        border-radius: 22px;
+    }
+    .calc-btn {
+        height: 56px;
+        font-size: 1.1rem;
+        border-radius: 14px;
+    }
+    .btn-grid { gap: 10px; }
+    .display-value { font-size: 2.2rem; }
+    .app-title { font-size: 1.8rem; }
+}
+
+@media (max-width: 340px) {
+    .calculator { padding: 14px; }
+    .calc-btn { height: 50px; font-size: 1rem; }
+    .btn-grid { gap: 8px; }
+    .display-value { font-size: 1.8rem; }
+}
+
+/* ===== BUTTON PRESS ANIMATION ===== */
+@keyframes btnPress {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.92); }
+    100% { transform: scale(1); }
+}
+
+.calc-btn.pressed {
+    animation: btnPress 0.15s ease;
+}

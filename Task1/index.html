@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="A stunning image gallery with category filters, lightbox view, and smooth animations. Built with HTML, CSS, and JavaScript.">
+    <title>Luminex Gallery — Image Gallery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="#" class="logo">
+                <span class="logo-icon">◈</span>
+                Luminex<span class="logo-accent">Gallery</span>
+            </a>
+            <p class="header-tagline">Curated Visual Experiences</p>
+        </div>
+    </header>
+
+    <!-- Filter Bar -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-bar" id="filterBar">
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="nature">🌿 Nature</button>
+                <button class="filter-btn" data-category="architecture">🏛️ Architecture</button>
+                <button class="filter-btn" data-category="abstract">🎨 Abstract</button>
+                <button class="filter-btn" data-category="people">👤 People</button>
+            </div>
+            <p class="gallery-count" id="galleryCount">Showing 12 images</p>
+        </div>
+    </section>
+
+    <!-- Gallery Grid -->
+    <main class="gallery-section">
+        <div class="container">
+            <div class="gallery-grid" id="galleryGrid">
+
+                <!-- Nature -->
+                <div class="gallery-item" data-category="nature" data-index="0">
+                    <img src="https://picsum.photos/seed/nature1/600/400" alt="Mountain landscape at sunset"
+                        loading="lazy">
+                    <div class="item-overlay">
+                        <h3>Mountain Sunset</h3>
+                        <p>Nature</p>
+                        <span class="view-icon">⤢</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="nature" data-index="1">
+                    <img src="https://picsum.photos/seed/nature2/600/800" alt="Forest path with sunlight"
+                        loading="lazy">
+                    <div class="item-overlay">
+                        <h3>Forest Path</h3>
+                        <p>Nature</p>
+                        <span class="view-icon">⤢</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="nature" data-index="2">
+                    <img src="https://picsum.photos/seed/nature3/600/500" alt="Ocean waves crashing on rocks"
+                        loading="lazy">
+                    <div class="item-overlay">
+                        <h3>Ocean Waves</h3>
+                        <p>Nature</p>
+                        <span class="view-icon">⤢</span>
+                    </div>
+                </div>
+
+                <!-- Architecture -->
+                <div class="gallery-item" data-category="architecture" data-index="3">
+                    <img src="https://picsum.photos/seed/arch1/600/700" alt="Modern glass building" loading="lazy">
+                    <div class="item-overlay">
+                        <h3>Glass Tower</h3>
+                        <p>Architecture</p>
+                        <span class="view-icon">⤢</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="architecture" data-index="4">
+                    <img src="https://picsum.photos/seed/arch2/600/400" alt="Gothic cathedral interior" loading="lazy">
+                    <div class="item-overlay">
+                        <h3>Cathedral Light</h3>
+                        <p>Architecture</p>
+                        <span class="view-icon">⤢</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="architecture" data-index="5">
+                    <img src="https://picsum.photos/seed/arch3/600/600" alt="Spiral staircase from above"
+                        loading="lazy">
+                    <div class="item-overlay">
+                        <h3>Spiral Descent</h3>
+                        <p>Architecture</p>
+                        <span class="view-icon">⤢</span>
+                    </div>
+                </div>
+
+                <!-- Abstract -->
+                <div class="gallery-item" data-category="abstract" data-index="6">
+                    <img src="https://picsum.photos/seed/abstract1/600/500" alt="Colorful abstract painting"
+                        loading="lazy">
+                    <div class="item-overlay">
+                        <h3>Color Burst</h3>
+                        <p>Abstract</p>
+                        <span class="view-icon">⤢</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="abstract" data-index="7">
+                    <img src="https://picsum.photos/seed/abstract2/600/800" alt="Geometric patterns" loading="lazy">
+                    <div class="item-overlay">
+                        <h3>Geometry</h3>
+                        <p>Abstract</p>
+                        <span class="view-icon">⤢</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="abstract" data-index="8">
+                    <img src="https://picsum.photos/seed/abstract3/600/450" alt="Light trails at night" loading="lazy">
+                    <div class="item-overlay">
+                        <h3>Light Trails</h3>
+                        <p>Abstract</p>
+                        <span class="view-icon">⤢</span>
+                    </div>
+                </div>
+
+                <!-- People -->
+                <div class="gallery-item" data-category="people" data-index="9">
+                    <img src="https://picsum.photos/seed/people1/600/700" alt="Street musician performing"
+                        loading="lazy">
+                    <div class="item-overlay">
+                        <h3>Street Melody</h3>
+                        <p>People</p>
+                        <span class="view-icon">⤢</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="people" data-index="10">
+                    <img src="https://picsum.photos/seed/people2/600/400" alt="Crowd at festival" loading="lazy">
+                    <div class="item-overlay">
+                        <h3>Festival Vibes</h3>
+                        <p>People</p>
+                        <span class="view-icon">⤢</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="people" data-index="11">
+                    <img src="https://picsum.photos/seed/people3/600/600" alt="Portrait in golden hour" loading="lazy">
+                    <div class="item-overlay">
+                        <h3>Golden Hour</h3>
+                        <p>People</p>
+                        <span class="view-icon">⤢</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">✕</button>
+            <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image">❮</button>
+            <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image">❯</button>
+
+            <div class="lightbox-image-wrapper">
+                <img src="" alt="" class="lightbox-image" id="lightboxImage">
+                <div class="lightbox-loader" id="lightboxLoader">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+
+            <div class="lightbox-info">
+                <div class="lightbox-details">
+                    <h3 id="lightboxTitle"></h3>
+                    <p id="lightboxCategory"></p>
+                </div>
+                <div class="lightbox-filters" id="lightboxFilters">
+                    <button class="img-filter-btn active" data-filter="none" title="Original">✦ Original</button>
+                    <button class="img-filter-btn" data-filter="grayscale" title="Grayscale">◐ Grayscale</button>
+                    <button class="img-filter-btn" data-filter="sepia" title="Sepia">☀ Sepia</button>
+                    <button class="img-filter-btn" data-filter="blur" title="Blur">◉ Blur</button>
+                    <button class="img-filter-btn" data-filter="contrast" title="High Contrast">◧ Contrast</button>
+                    <button class="img-filter-btn" data-filter="saturate" title="Saturate">❂ Vivid</button>
+                </div>
+            </div>
+
+            <div class="lightbox-counter" id="lightboxCounter">1 / 12</div>
+        </div>
+    </div>
+
+    <!-- nitin Footer -->
+
+    <footer class="footer">
+        <div class="container">
+            <p>Built with ♥ by <strong>Nitin Kumar</strong> — CodeAlpha Internship</p>
+            <p class="footer-hint">Use ← → arrow keys to navigate • Esc to close</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
